@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up | STACKLY</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-primary: #050505;
+        --bg-secondary: #0a0a0a;
+        --bg-glass: rgba(255, 255, 255, 0.03);
+        --border-subtle: rgba(255, 255, 255, 0.06);
+        --border-medium: rgba(255, 255, 255, 0.1);
+        --border-glow: rgba(255, 255, 255, 0.15);
+        --text-primary: #f5f5f5;
+        --text-secondary: #b0b0b0;
+        --text-tertiary: #707070;
+        --accent-blue: #3b82f6;
+        --accent-cyan: #06b6d4;
+        --accent-purple: #8b5cf6;
+        --accent-emerald: #10b981;
+        --accent-white: #ffffff;
+        --glow-blue: rgba(59, 130, 246, 0.25);
+        --glow-purple: rgba(139, 92, 246, 0.25);
+        --radius-lg: 28px;
+        --radius-xl: 36px;
+        --font-inter: "Inter", system-ui, sans-serif;
+        --font-jakarta: "Plus Jakarta Sans", system-ui, sans-serif;
+        --font-grotesk: "Space Grotesk", system-ui, sans-serif;
+        --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        --navbar-height: 72px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: var(--font-inter);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        -webkit-font-smoothing: antialiased;
+      }
+      .navbar {
+        position: fixed;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 9999;
+        width: calc(100% - 32px);
+        max-width: 1300px;
+        background: rgba(10, 10, 10, 0.7);
+        backdrop-filter: blur(28px);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-xl);
+        padding: 0 20px;
+        height: var(--navbar-height);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .navbar .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-grotesk);
+        font-weight: 700;
+        font-size: 1.3rem;
+        color: var(--accent-white);
+        text-decoration: none;
+      }
+      .logo-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 12px;
+        background: linear-gradient(
+          135deg,
+          var(--accent-blue),
+          var(--accent-purple)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        color: #fff;
+        box-shadow: 0 0 20px var(--glow-blue);
+      }
+      .signup-card {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(24px);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-xl);
+        padding: 40px 32px;
+        width: 100%;
+        max-width: 440px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        margin-top: 100px;
+      }
+      h1 {
+        font-family: var(--font-grotesk);
+        font-weight: 700;
+        font-size: 2rem;
+        margin-bottom: 24px;
+        text-align: center;
+        background: linear-gradient(
+          135deg,
+          var(--accent-blue),
+          var(--accent-cyan)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+        margin-bottom: 6px;
+        font-family: var(--font-jakarta);
+      }
+      .form-group input {
+        width: 100%;
+        padding: 14px 16px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        color: var(--text-primary);
+        font-size: 1rem;
+        outline: none;
+        transition: all var(--transition-smooth);
+      }
+      .form-group input:focus {
+        border-color: var(--accent-blue);
+        box-shadow: 0 0 0 3px var(--glow-blue);
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .role-selector {
+        display: flex;
+        gap: 16px;
+        margin: 8px 0 20px;
+      }
+      .role-option {
+        flex: 1;
+        text-align: center;
+        padding: 12px;
+        border: 1px solid var(--border-subtle);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.02);
+        cursor: pointer;
+        transition: all var(--transition-smooth);
+        color: var(--text-secondary);
+        font-weight: 500;
+        font-size: 0.9rem;
+      }
+      .role-option:hover {
+        border-color: var(--border-glow);
+      }
+      .role-option input {
+        display: none;
+      }
+      .role-option.selected {
+        border-color: var(--accent-blue);
+        background: rgba(59, 130, 246, 0.1);
+        color: var(--accent-white);
+        box-shadow: 0 0 12px var(--glow-blue);
+      }
+      .btn-signup {
+        width: 100%;
+        padding: 15px;
+        border-radius: 60px;
+        background: linear-gradient(
+          135deg,
+          var(--accent-blue),
+          var(--accent-purple)
+        );
+        color: #fff;
+        font-weight: 600;
+        font-size: 1rem;
+        border: none;
+        cursor: pointer;
+        transition: all var(--transition-smooth);
+        font-family: var(--font-jakarta);
+      }
+      .btn-signup:hover {
+        box-shadow: 0 8px 30px var(--glow-purple);
+        transform: translateY(-2px);
+      }
+      .error-message {
+        color: #ef4444;
+        font-size: 0.8rem;
+        margin-bottom: 12px;
+        text-align: center;
+        display: none;
+      }
+      .login-link {
+        text-align: center;
+        margin-top: 24px;
+        font-size: 0.85rem;
+        color: var(--text-tertiary);
+      }
+      .login-link a {
+        color: var(--accent-blue);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .login-link a:hover {
+        text-decoration: underline;
+      }
+      .footer {
+        text-align: center;
+        margin-top: 40px;
+        color: var(--text-tertiary);
+        font-size: 0.8rem;
+        padding-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">⚡</div>
+        STACKLY
+      </a>
+    </nav>
+
+    <div class="signup-card">
+      <h1>Create Account</h1>
+      <div class="error-message" id="errorMessage"></div>
+      <form id="signupForm">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="hello@example.com"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Minimum 6 characters"
+            required
+            minlength="6"
+          />
+        </div>
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Re-enter your password"
+            required
+            minlength="6"
+          />
+        </div>
+        <label
+          style="
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+          "
+          >I am a…</label
+        >
+        <div class="role-selector" id="roleSelector">
+          <label class="role-option selected">
+            <input type="radio" name="role" value="user" checked /> User
+          </label>
+          <label class="role-option">
+            <input type="radio" name="role" value="admin" /> Admin
+          </label>
+        </div>
+        <button type="submit" class="btn-signup">Create Account</button>
+      </form>
+      <div class="login-link">
+        Already have an account? <a href="login.html">Sign in</a>
+      </div>
+    </div>
+
+    <div class="footer">&copy; 2026 STACKLY Security Solutions</div>
+
+    <script>
+      // Role selector interaction
+      const roleOptions = document.querySelectorAll(".role-option");
+      roleOptions.forEach((option) => {
+        option.addEventListener("click", () => {
+          roleOptions.forEach((opt) => opt.classList.remove("selected"));
+          option.classList.add("selected");
+          option.querySelector("input").checked = true;
+        });
+      });
+
+      // Signup form handling
+      document
+        .getElementById("signupForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const email = document.getElementById("email").value.trim();
+          const password = document.getElementById("password").value;
+          const confirmPassword =
+            document.getElementById("confirmPassword").value;
+          const role = document.querySelector(
+            'input[name="role"]:checked',
+          ).value;
+          const errorEl = document.getElementById("errorMessage");
+
+          // Reset error
+          errorEl.style.display = "none";
+
+          // Basic validation
+          if (!email || !password || !confirmPassword) {
+            errorEl.textContent = "All fields are required.";
+            errorEl.style.display = "block";
+            return;
+          }
+
+          if (password !== confirmPassword) {
+            errorEl.textContent = "Passwords do not match.";
+            errorEl.style.display = "block";
+            return;
+          }
+
+          if (password.length < 6) {
+            errorEl.textContent = "Password must be at least 6 characters.";
+            errorEl.style.display = "block";
+            return;
+          }
+
+          // Email format validation
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(email)) {
+            errorEl.textContent = "Please enter a valid email address.";
+            errorEl.style.display = "block";
+            return;
+          }
+
+          // Check for existing user
+          const users = JSON.parse(
+            localStorage.getItem("stacklyUsers") || "[]",
+          );
+          const existingUser = users.find((u) => u.email === email);
+          if (existingUser) {
+            errorEl.textContent = "An account with this email already exists.";
+            errorEl.style.display = "block";
+            return;
+          }
+
+          // Store new user
+          const newUser = {
+            email: email,
+            role: role,
+            timestamp: new Date().toISOString(),
+          };
+          users.push(newUser);
+          localStorage.setItem("stacklyUsers", JSON.stringify(users));
+
+          // Redirect to login page with success (optional)
+          window.location.href = "login.html?signup=success";
+        });
+    </script>
+  </body>
+</html>

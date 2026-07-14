@@ -1,0 +1,1295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About | STACKLY – AI-Powered Smart Security</title>
+    <meta
+      name="description"
+      content="Learn about STACKLY – our mission, team, and the thousands of customers who trust our smart security solutions."
+    />
+    <meta name="theme-color" content="#050505" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+    <!-- SplitType -->
+    <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
+
+    <style>
+      :root {
+        --bg-primary: #050505;
+        --bg-secondary: #0a0a0a;
+        --bg-card: rgba(255, 255, 255, 0.02);
+        --bg-glass: rgba(255, 255, 255, 0.03);
+        --border-subtle: rgba(255, 255, 255, 0.06);
+        --border-medium: rgba(255, 255, 255, 0.1);
+        --border-glow: rgba(255, 255, 255, 0.15);
+        --text-primary: #f5f5f5;
+        --text-secondary: #b0b0b0;
+        --text-tertiary: #707070;
+        --accent-blue: #3b82f6;
+        --accent-cyan: #06b6d4;
+        --accent-purple: #8b5cf6;
+        --accent-emerald: #10b981;
+        --accent-white: #ffffff;
+        --glow-blue: rgba(59, 130, 246, 0.25);
+        --glow-purple: rgba(139, 92, 246, 0.25);
+        --glow-cyan: rgba(6, 182, 212, 0.2);
+        --glow-emerald: rgba(16, 185, 129, 0.2);
+        --radius-sm: 12px;
+        --radius-md: 20px;
+        --radius-lg: 28px;
+        --radius-xl: 36px;
+        --radius-2xl: 48px;
+        --font-inter: "Inter", system-ui, sans-serif;
+        --font-jakarta: "Plus Jakarta Sans", system-ui, sans-serif;
+        --font-grotesk: "Space Grotesk", system-ui, sans-serif;
+        --font-manrope: "Manrope", system-ui, sans-serif;
+        --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        --navbar-height: 72px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        overflow-x: hidden;
+        max-width: 100%;
+      }
+      html {
+        scroll-behavior: auto;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+        font-size: 16px;
+        color-scheme: dark;
+      }
+
+      body {
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: var(--font-inter);
+        line-height: 1.6;
+        overflow-x: hidden;
+        cursor: default;
+        min-height: 100vh;
+        position: relative;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg-primary);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      #scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2.5px;
+        background: linear-gradient(
+          90deg,
+          var(--accent-blue),
+          var(--accent-purple),
+          var(--accent-cyan)
+        );
+        z-index: 10001;
+        width: 0%;
+        border-radius: 0 2px 2px 0;
+        pointer-events: none;
+        transition: width 0.1s linear;
+      }
+
+      #cursor-glow {
+        position: fixed;
+        pointer-events: none;
+        z-index: 10000;
+        width: 350px;
+        height: 350px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          var(--glow-blue) 0%,
+          transparent 70%
+        );
+        transform: translate(-50%, -50%);
+        opacity: 0.35;
+        will-change: left, top;
+        transition: opacity 0.4s;
+      }
+      @media (max-width: 768px) {
+        #cursor-glow {
+          display: none;
+        }
+      }
+
+      .mesh-bg {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.4;
+      }
+      .mesh-bg .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+        will-change: transform;
+      }
+      .mesh-bg .orb-1 {
+        width: 500px;
+        height: 500px;
+        background: var(--accent-purple);
+        opacity: 0.12;
+        top: -15%;
+        left: -10%;
+        animation: orbFloat1 20s infinite;
+      }
+      .mesh-bg .orb-2 {
+        width: 400px;
+        height: 400px;
+        background: var(--accent-blue);
+        opacity: 0.1;
+        bottom: -10%;
+        right: -8%;
+        animation: orbFloat2 18s infinite;
+      }
+      .mesh-bg .orb-3 {
+        width: 350px;
+        height: 350px;
+        background: var(--accent-cyan);
+        opacity: 0.08;
+        top: 50%;
+        left: 50%;
+        animation: orbFloat3 22s infinite;
+      }
+      .mesh-bg .orb-4 {
+        width: 300px;
+        height: 300px;
+        background: var(--accent-emerald);
+        opacity: 0.07;
+        bottom: 30%;
+        left: 5%;
+        animation: orbFloat4 24s infinite;
+      }
+
+      @keyframes orbFloat1 {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        25% {
+          transform: translate(80px, 60px);
+        }
+        50% {
+          transform: translate(20px, 120px);
+        }
+        75% {
+          transform: translate(-40px, 30px);
+        }
+      }
+      @keyframes orbFloat2 {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        25% {
+          transform: translate(-60px, -40px);
+        }
+        50% {
+          transform: translate(-100px, 20px);
+        }
+        75% {
+          transform: translate(30px, -60px);
+        }
+      }
+      @keyframes orbFloat3 {
+        0%,
+        100% {
+          transform: translate(-50%, -50%) scale(1);
+        }
+        33% {
+          transform: translate(-30%, -40%) scale(1.1);
+        }
+        66% {
+          transform: translate(-60%, -55%) scale(0.9);
+        }
+      }
+      @keyframes orbFloat4 {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(70px, -50px);
+        }
+      }
+
+      .navbar {
+        position: fixed;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 9999;
+        width: calc(100% - 32px);
+        max-width: 1300px;
+        background: rgba(10, 10, 10, 0.7);
+        backdrop-filter: blur(28px);
+        -webkit-backdrop-filter: blur(28px);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-xl);
+        padding: 0 20px;
+        height: var(--navbar-height);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: all var(--transition-smooth);
+      }
+      .navbar.scrolled {
+        background: rgba(8, 8, 8, 0.85);
+        border-color: var(--border-medium);
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+        top: 8px;
+      }
+      .navbar .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-grotesk);
+        font-weight: 700;
+        font-size: clamp(1.2rem, 1.5vw, 1.4rem);
+        letter-spacing: -0.02em;
+        color: var(--accent-white);
+        text-decoration: none;
+        z-index: 10;
+      }
+      .navbar .logo-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-sm);
+        background: linear-gradient(
+          135deg,
+          var(--accent-blue),
+          var(--accent-purple)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        color: #fff;
+        flex-shrink: 0;
+        box-shadow: 0 0 20px var(--glow-blue);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        font-family: var(--font-jakarta);
+        transition: color var(--transition-fast);
+        position: relative;
+        letter-spacing: -0.01em;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--accent-white);
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          var(--accent-blue),
+          var(--accent-cyan)
+        );
+        border-radius: 2px;
+        transition: width var(--transition-smooth);
+      }
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 100%;
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        z-index: 10;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 22px;
+        border-radius: 50px;
+        font-family: var(--font-jakarta);
+        font-weight: 600;
+        font-size: 0.88rem;
+        cursor: pointer;
+        border: none;
+        transition: all var(--transition-smooth);
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        position: relative;
+        overflow: hidden;
+        text-decoration: none;
+        outline-offset: 3px;
+      }
+      .btn:focus-visible {
+        outline: 2px solid var(--accent-blue);
+        outline-offset: 3px;
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--text-primary);
+        border: 1px solid var(--border-medium);
+      }
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: var(--border-glow);
+      }
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--accent-blue),
+          var(--accent-purple)
+        );
+        color: #fff;
+        font-weight: 600;
+        box-shadow: 0 4px 20px var(--glow-blue);
+        border: none;
+      }
+      .btn-primary:hover {
+        box-shadow: 0 8px 35px var(--glow-purple);
+        transform: translateY(-2px);
+      }
+      .btn-primary:active {
+        transform: scale(0.96);
+      }
+      .btn-lg {
+        padding: 14px 30px;
+        font-size: 1rem;
+        border-radius: 60px;
+      }
+      .btn-xl {
+        padding: 16px 36px;
+        font-size: 1.05rem;
+        border-radius: 60px;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        z-index: 100;
+        background: none;
+        border: none;
+        padding: 8px;
+      }
+      .hamburger span {
+        width: 26px;
+        height: 2px;
+        background: var(--accent-white);
+        border-radius: 2px;
+        transition: all var(--transition-smooth);
+        display: block;
+      }
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+      }
+
+      .mobile-menu {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 5, 5, 0.94);
+        backdrop-filter: blur(40px);
+        -webkit-backdrop-filter: blur(40px);
+        z-index: 9998;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--transition-smooth);
+      }
+      .mobile-menu.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .mobile-menu a {
+        color: var(--text-primary);
+        text-decoration: none;
+        font-size: 1.8rem;
+        font-weight: 700;
+        font-family: var(--font-grotesk);
+        letter-spacing: -0.02em;
+        transition: color var(--transition-fast);
+      }
+      .mobile-menu a:hover {
+        color: var(--accent-blue);
+      }
+
+      section {
+        position: relative;
+        z-index: 1;
+        padding: 80px 20px;
+      }
+      @media (min-width: 768px) {
+        section {
+          padding: 100px 40px;
+        }
+      }
+      @media (min-width: 1024px) {
+        section {
+          padding: 130px 60px;
+        }
+      }
+      @media (min-width: 1440px) {
+        section {
+          padding: 160px 80px;
+        }
+      }
+      .container {
+        max-width: 1300px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .container-sm {
+        max-width: 1000px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .section-label {
+        display: inline-block;
+        font-family: var(--font-grotesk);
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent-cyan);
+        background: rgba(6, 182, 212, 0.08);
+        padding: 7px 16px;
+        border-radius: 50px;
+        border: 1px solid rgba(6, 182, 212, 0.2);
+        margin-bottom: 16px;
+      }
+      .section-title {
+        font-family: var(--font-grotesk);
+        font-weight: 700;
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        color: var(--accent-white);
+        margin-bottom: 16px;
+      }
+      .section-subtitle {
+        font-family: var(--font-inter);
+        font-size: clamp(1rem, 1.3vw, 1.2rem);
+        color: var(--text-secondary);
+        max-width: 600px;
+        line-height: 1.5;
+      }
+
+      /* Testimonials Carousel */
+      .testimonials-carousel {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        padding: 20px 0;
+        margin-top: 40px;
+        scrollbar-width: none;
+      }
+      .testimonials-carousel::-webkit-scrollbar {
+        display: none;
+      }
+      .testimonial-card {
+        flex: 0 0 340px;
+        scroll-snap-align: center;
+        background: var(--bg-glass);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: 28px 24px;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        transition: all var(--transition-smooth);
+        cursor: default;
+      }
+      .testimonial-card:hover {
+        border-color: var(--border-glow);
+        transform: translateY(-4px);
+      }
+      .testimonial-stars {
+        color: #f59e0b;
+        font-size: 1rem;
+        margin-bottom: 12px;
+        letter-spacing: 2px;
+      }
+      .testimonial-text {
+        font-size: 0.95rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+        font-style: italic;
+      }
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .testimonial-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--accent-blue),
+          var(--accent-purple)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: #fff;
+        font-family: var(--font-grotesk);
+        flex-shrink: 0;
+      }
+      .testimonial-name {
+        font-weight: 600;
+        color: var(--accent-white);
+        font-size: 0.9rem;
+      }
+      .testimonial-role {
+        font-size: 0.75rem;
+        color: var(--text-tertiary);
+      }
+
+      /* About section cards */
+      .about-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        margin-top: 48px;
+      }
+      @media (min-width: 768px) {
+        .about-stats {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      .stat-card {
+        background: var(--bg-glass);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: 28px 20px;
+        text-align: center;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: all var(--transition-smooth);
+      }
+      .stat-card:hover {
+        border-color: var(--border-glow);
+        background: rgba(255, 255, 255, 0.04);
+        transform: translateY(-4px);
+      }
+      .stat-number {
+        font-family: var(--font-grotesk);
+        font-weight: 700;
+        font-size: clamp(2rem, 3vw, 2.8rem);
+        letter-spacing: -0.03em;
+        background: linear-gradient(
+          135deg,
+          var(--accent-blue),
+          var(--accent-cyan)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .stat-desc {
+        font-size: 0.85rem;
+        color: var(--text-tertiary);
+        margin-top: 4px;
+        font-family: var(--font-jakarta);
+      }
+
+      /* Footer */
+      .footer {
+        background: var(--bg-secondary);
+        border-top: 1px solid var(--border-subtle);
+        padding: 60px 20px 30px;
+        position: relative;
+        z-index: 1;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+        max-width: 1300px;
+        margin: 0 auto;
+      }
+      @media (min-width: 768px) {
+        .footer-grid {
+          grid-template-columns: 2fr 1fr 1fr 1fr;
+        }
+      }
+      .footer-brand {
+        font-family: var(--font-grotesk);
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: var(--accent-white);
+        letter-spacing: -0.02em;
+      }
+      .footer-links h5 {
+        font-family: var(--font-jakarta);
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 14px;
+        font-size: 0.9rem;
+      }
+      .footer-links ul {
+        list-style: none;
+      }
+      .footer-links li {
+        margin-bottom: 8px;
+      }
+      .footer-links a {
+        color: var(--text-tertiary);
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: color var(--transition-fast);
+      }
+      .footer-links a:hover {
+        color: var(--accent-white);
+      }
+      .footer-bottom {
+        text-align: center;
+        padding-top: 30px;
+        margin-top: 30px;
+        border-top: 1px solid var(--border-subtle);
+        color: var(--text-tertiary);
+        font-size: 0.8rem;
+        max-width: 1300px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      #back-to-top {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        z-index: 9997;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--bg-glass);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--border-subtle);
+        color: var(--accent-white);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: all var(--transition-smooth);
+      }
+      #back-to-top.visible {
+        opacity: 1;
+        pointer-events: all;
+      }
+      #back-to-top:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: var(--border-glow);
+        transform: translateY(-3px);
+      }
+
+      @media (max-width: 1023px) {
+        .nav-links,
+        .nav-actions .btn:not(.hamburger) {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        #cursor-glow {
+          display: none;
+        }
+        .mesh-bg .orb {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Scroll Progress -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Cursor Glow -->
+    <div id="cursor-glow" aria-hidden="true"></div>
+
+    <!-- Mesh Background -->
+    <div class="mesh-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="orb orb-4"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar" aria-label="Main navigation">
+      <a href="index.html" class="logo" aria-label="STACKLY Home">
+        <div class="logo-icon" aria-hidden="true">⚡</div>
+        STACKLY
+      </a>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-primary">Login</a>
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <a href="index.html" style="margin-top: 80px">Home</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html" class="btn btn-primary btn-lg">Login</a>
+    </div>
+
+    <main>
+      <!-- About Hero / Story -->
+      <section aria-labelledby="about-headline" style="padding-top: 140px">
+        <div class="container-sm">
+          <span class="section-label">About STACKLY</span>
+          <h1 class="section-title" id="about-headline">
+            We build trust<br />through
+            <span
+              style="
+                background: linear-gradient(
+                  135deg,
+                  var(--accent-blue),
+                  var(--accent-purple)
+                );
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+              "
+              >innovation.</span
+            >
+          </h1>
+          <p class="section-subtitle" style="max-width: 700px">
+            Founded in 2020, STACKLY has grown from a small startup to a global
+            leader in AI‑powered security. Our team of 200+ engineers and
+            security experts is obsessed with one thing: keeping people and
+            properties safe without compromising on elegance or ease of use.
+          </p>
+          <div class="about-stats">
+            <div class="stat-card">
+              <div class="stat-number" data-count="200">0</div>
+              <div class="stat-desc">Team Members</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" data-count="12">0</div>
+              <div class="stat-desc">Global Offices</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" data-count="50000">0</div>
+              <div class="stat-desc">Active Installations</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" data-count="99">0</div>
+              <div class="stat-desc">Client Satisfaction %</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section aria-labelledby="testimonials-title">
+        <div class="container">
+          <span class="section-label">Testimonials</span>
+          <h2 class="section-title" id="testimonials-title">
+            Loved by<br />Thousands.
+          </h2>
+          <div class="testimonials-carousel" id="testimonials-carousel">
+            <div class="testimonial-card">
+              <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+              <p class="testimonial-text">
+                "STACKLY transformed our office security. The AI detection
+                caught a break-in attempt before it happened. Absolutely
+                incredible technology."
+              </p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar" aria-hidden="true">RS</div>
+                <div>
+                  <div class="testimonial-name">Rahul Sharma</div>
+                  <div class="testimonial-role">CEO, TechVista Corp</div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+              <p class="testimonial-text">
+                "Installation took 10 minutes. Now I can monitor my entire
+                apartment from my phone. The peace of mind is priceless."
+              </p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar" aria-hidden="true">PM</div>
+                <div>
+                  <div class="testimonial-name">Priya Mehta</div>
+                  <div class="testimonial-role">Apartment Owner, Mumbai</div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+              <p class="testimonial-text">
+                "We secured 12 hospital locations with STACKLY. The cloud
+                monitoring and instant alerts have been game-changing."
+              </p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar" aria-hidden="true">AK</div>
+                <div>
+                  <div class="testimonial-name">Dr. Anil Kumar</div>
+                  <div class="testimonial-role">Director, Apollo Clinics</div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+              <p class="testimonial-text">
+                "The smart door locks with facial recognition have made our
+                factory access effortless and ultra-secure."
+              </p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar" aria-hidden="true">SN</div>
+                <div>
+                  <div class="testimonial-name">Suresh Nair</div>
+                  <div class="testimonial-role">Plant Manager, AutoCorp</div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <div class="testimonial-stars" aria-label="5 stars">★★★★★</div>
+              <p class="testimonial-text">
+                "Switched from a traditional company to STACKLY. The difference
+                is night and day. AI-powered security is the future."
+              </p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar" aria-hidden="true">LG</div>
+                <div>
+                  <div class="testimonial-name">Lisa George</div>
+                  <div class="testimonial-role">Homeowner, Bangalore</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section
+        class="cta-section"
+        style="text-align: center; position: relative"
+      >
+        <div class="cta-glow" aria-hidden="true">
+          <div
+            class="cta-orb"
+            style="
+              position: absolute;
+              width: 500px;
+              height: 500px;
+              border-radius: 50%;
+              filter: blur(150px);
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              background: var(--accent-purple);
+              opacity: 0.15;
+            "
+          ></div>
+        </div>
+        <div class="container-sm" style="position: relative; z-index: 2">
+          <span class="section-label">Join us</span>
+          <h2
+            class="section-title"
+            style="font-size: clamp(2rem, 4.5vw, 3.8rem)"
+          >
+            Let’s build a<br />safer world together.
+          </h2>
+          <a
+            href="contact.html"
+            class="btn btn-primary btn-xl"
+            style="margin-top: 20px"
+            >Talk to our team</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer-grid">
+        <div>
+          <div
+            class="footer-brand"
+            onclick="window.location.href = './index.html'"
+          >
+            ⚡ STACKLY
+          </div>
+          <p
+            style="
+              color: var(--text-tertiary);
+              font-size: 0.85rem;
+              margin-top: 8px;
+            "
+          >
+            AI-Powered Smart Security Solutions.
+          </p>
+          <div
+            style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap"
+          >
+            <span style="color: var(--text-tertiary); font-size: 0.8rem"
+              >📧 hello@stackly.com</span
+            >
+            <span style="color: var(--text-tertiary); font-size: 0.8rem"
+              >📞 +91 1800 123 4567</span
+            >
+          </div>
+        </div>
+        <div class="footer-links">
+          <h5>Solutions</h5>
+          <ul>
+            <li><a href="solutions.html">Home Security</a></li>
+            <li><a href="solutions.html">Office Security</a></li>
+            <li><a href="solutions.html">Apartment Security</a></li>
+            <li><a href="solutions.html">CCTV Installation</a></li>
+            <li><a href="solutions.html">Smart Automation</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Support</h5>
+          <ul>
+            <li><a href="contact.html">Help Center</a></li>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          &copy; 2026 STACKLY Security Solutions. All rights reserved. | Privacy
+          Policy | Terms of Service
+        </p>
+      </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" aria-label="Back to top">↑</button>
+
+    <script>
+      (function () {
+        // Lenis Smooth Scroll
+        const lenis = new Lenis({
+          duration: 1.4,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          lerp: 0.1,
+        });
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+
+        // DOM Elements
+        const navbar = document.getElementById("navbar");
+        const hamburger = document.getElementById("hamburger");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const backToTop = document.getElementById("back-to-top");
+        const scrollProgress = document.getElementById("scroll-progress");
+        const cursorGlow = document.getElementById("cursor-glow");
+        const statNumbers = document.querySelectorAll(
+          ".stat-number[data-count]",
+        );
+
+        // Mobile Menu
+        let menuOpen = false;
+        function openMenu() {
+          menuOpen = true;
+          mobileMenu.classList.add("open");
+          mobileMenu.setAttribute("aria-hidden", "false");
+          hamburger.classList.add("active");
+          hamburger.setAttribute("aria-expanded", "true");
+          document.body.style.overflow = "hidden";
+        }
+        function closeMenu() {
+          menuOpen = false;
+          mobileMenu.classList.remove("open");
+          mobileMenu.setAttribute("aria-hidden", "true");
+          hamburger.classList.remove("active");
+          hamburger.setAttribute("aria-expanded", "false");
+          document.body.style.overflow = "";
+        }
+        hamburger.addEventListener("click", () =>
+          menuOpen ? closeMenu() : openMenu(),
+        );
+        document.querySelectorAll("#mobile-menu a").forEach((link) => {
+          link.addEventListener("click", () => closeMenu());
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && menuOpen) closeMenu();
+        });
+
+        // Scroll updates
+        function updateUI() {
+          const scrollY = window.scrollY || lenis.scroll || 0;
+          if (scrollY > 50) navbar.classList.add("scrolled");
+          else navbar.classList.remove("scrolled");
+          const docH =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const progress = docH > 0 ? Math.min((scrollY / docH) * 100, 100) : 0;
+          scrollProgress.style.width = progress + "%";
+          backToTop.classList.toggle("visible", scrollY > 600);
+        }
+        lenis.on("scroll", updateUI);
+        window.addEventListener("scroll", updateUI, { passive: true });
+
+        backToTop.addEventListener("click", () =>
+          lenis.scrollTo(0, { duration: 1.2 }),
+        );
+
+        // Cursor Glow
+        let mouseX = -500,
+          mouseY = -500,
+          curX = -500,
+          curY = -500;
+        document.addEventListener("mousemove", (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+        });
+        function animateCursor() {
+          curX += (mouseX - curX) * 0.08;
+          curY += (mouseY - curY) * 0.08;
+          if (cursorGlow) {
+            cursorGlow.style.left = curX + "px";
+            cursorGlow.style.top = curY + "px";
+          }
+          requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+        document.addEventListener("mouseleave", () => {
+          if (cursorGlow) cursorGlow.style.opacity = "0";
+        });
+        document.addEventListener("mouseenter", () => {
+          if (cursorGlow && window.innerWidth > 768)
+            cursorGlow.style.opacity = "0.35";
+        });
+
+        // Counter Animation
+        statNumbers.forEach((el) => {
+          const target = parseInt(el.getAttribute("data-count"), 10);
+          if (isNaN(target)) return;
+          let counted = false;
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting && !counted) {
+                  counted = true;
+                  const duration = 1800;
+                  const startTime = performance.now();
+                  function tick(now) {
+                    const elapsed = now - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = Math.round(eased * target);
+                    el.textContent =
+                      current.toLocaleString() +
+                      (target === 98 ? "%" : target === 24 ? "" : "+");
+                    if (progress < 1) requestAnimationFrame(tick);
+                    else
+                      el.textContent =
+                        target.toLocaleString() +
+                        (target === 98 ? "%" : target === 24 ? "" : "+");
+                  }
+                  requestAnimationFrame(tick);
+                  observer.unobserve(el);
+                }
+              });
+            },
+            { threshold: 0.5 },
+          );
+          observer.observe(el);
+        });
+
+        // GSAP Reveal Animations
+        gsap.registerPlugin(ScrollTrigger);
+        const revealEls = document.querySelectorAll(
+          "section, .about-stats, .testimonials-carousel",
+        );
+        revealEls.forEach((el) => {
+          gsap.fromTo(
+            el,
+            { opacity: 0, y: 50 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 1,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 85%",
+                toggleActions: "play none none reverse",
+              },
+            },
+          );
+        });
+
+        // Testimonials auto-slide
+        const carousel = document.getElementById("testimonials-carousel");
+        if (carousel) {
+          let scrollAmt = 0;
+          const cardW = 360;
+          const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+          function autoSlide() {
+            if (maxScroll <= 0) return;
+            scrollAmt += 0.6;
+            if (scrollAmt >= maxScroll + cardW) scrollAmt = 0;
+            carousel.scrollTo({ left: scrollAmt, behavior: "smooth" });
+          }
+          let interval = setInterval(autoSlide, 35);
+          carousel.addEventListener("mouseenter", () =>
+            clearInterval(interval),
+          );
+          carousel.addEventListener("mouseleave", () => {
+            scrollAmt = carousel.scrollLeft;
+            interval = setInterval(autoSlide, 35);
+          });
+          carousel.addEventListener(
+            "touchstart",
+            () => clearInterval(interval),
+            { passive: true },
+          );
+          carousel.addEventListener("touchend", () => {
+            scrollAmt = carousel.scrollLeft;
+            interval = setInterval(autoSlide, 35);
+          });
+        }
+
+        // Magnetic buttons
+        document.querySelectorAll(".btn-primary, .btn-ghost").forEach((btn) => {
+          btn.addEventListener("mousemove", (e) => {
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            gsap.to(btn, {
+              x: x * 0.15,
+              y: y * 0.15,
+              duration: 0.4,
+              ease: "power2.out",
+            });
+          });
+          btn.addEventListener("mouseleave", () =>
+            gsap.to(btn, {
+              x: 0,
+              y: 0,
+              duration: 0.5,
+              ease: "elastic.out(1,0.5)",
+            }),
+          );
+        });
+
+        updateUI();
+      })();
+    </script>
+  </body>
+</html>

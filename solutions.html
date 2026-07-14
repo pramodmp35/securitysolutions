@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solutions | STACKLY – Smart Security Ecosystem</title>
+    <meta
+      name="description"
+      content="Explore STACKLY's smart security ecosystem: AI CCTV, smart locks, cloud monitoring, and 24/7 remote access. Built different, engineered better."
+    />
+    <meta name="theme-color" content="#050505" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+    <!-- SplitType (not strictly needed on this page, but kept for consistency) -->
+    <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
+
+    <style>
+      /* =============================================
+           STACKLY – Premium Dark Theme (Solutions)
+           ============================================= */
+      :root {
+        --bg-primary: #050505;
+        --bg-secondary: #0a0a0a;
+        --bg-card: rgba(255, 255, 255, 0.02);
+        --bg-glass: rgba(255, 255, 255, 0.03);
+        --border-subtle: rgba(255, 255, 255, 0.06);
+        --border-medium: rgba(255, 255, 255, 0.1);
+        --border-glow: rgba(255, 255, 255, 0.15);
+        --text-primary: #f5f5f5;
+        --text-secondary: #b0b0b0;
+        --text-tertiary: #707070;
+        --accent-blue: #3b82f6;
+        --accent-cyan: #06b6d4;
+        --accent-purple: #8b5cf6;
+        --accent-emerald: #10b981;
+        --accent-white: #ffffff;
+        --glow-blue: rgba(59, 130, 246, 0.25);
+        --glow-purple: rgba(139, 92, 246, 0.25);
+        --glow-cyan: rgba(6, 182, 212, 0.2);
+        --glow-emerald: rgba(16, 185, 129, 0.2);
+        --radius-sm: 12px;
+        --radius-md: 20px;
+        --radius-lg: 28px;
+        --radius-xl: 36px;
+        --radius-2xl: 48px;
+        --font-inter: "Inter", system-ui, sans-serif;
+        --font-jakarta: "Plus Jakarta Sans", system-ui, sans-serif;
+        --font-grotesk: "Space Grotesk", system-ui, sans-serif;
+        --font-manrope: "Manrope", system-ui, sans-serif;
+        --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        --transition-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        --navbar-height: 72px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: auto;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+        font-size: 16px;
+        color-scheme: dark;
+      }
+
+      body {
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: var(--font-inter);
+        line-height: 1.6;
+        overflow-x: hidden;
+        cursor: default;
+        min-height: 100vh;
+        position: relative;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg-primary);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.12);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      #scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2.5px;
+        background: linear-gradient(
+          90deg,
+          var(--accent-blue),
+          var(--accent-purple),
+          var(--accent-cyan)
+        );
+        z-index: 10001;
+        width: 0%;
+        border-radius: 0 2px 2px 0;
+        pointer-events: none;
+        transition: width 0.1s linear;
+      }
+
+      #cursor-glow {
+        position: fixed;
+        pointer-events: none;
+        z-index: 10000;
+        width: 350px;
+        height: 350px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          var(--glow-blue) 0%,
+          transparent 70%
+        );
+        transform: translate(-50%, -50%);
+        opacity: 0.35;
+        will-change: left, top;
+        transition: opacity 0.4s;
+      }
+      @media (max-width: 768px) {
+        #cursor-glow {
+          display: none;
+        }
+      }
+
+      .mesh-bg {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.4;
+      }
+      .mesh-bg .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+        will-change: transform;
+      }
+      .mesh-bg .orb-1 {
+        width: 500px;
+        height: 500px;
+        background: var(--accent-purple);
+        opacity: 0.12;
+        top: -15%;
+        left: -10%;
+        animation: orbFloat1 20s infinite;
+      }
+      .mesh-bg .orb-2 {
+        width: 400px;
+        height: 400px;
+        background: var(--accent-blue);
+        opacity: 0.1;
+        bottom: -10%;
+        right: -8%;
+        animation: orbFloat2 18s infinite;
+      }
+      .mesh-bg .orb-3 {
+        width: 350px;
+        height: 350px;
+        background: var(--accent-cyan);
+        opacity: 0.08;
+        top: 50%;
+        left: 50%;
+        animation: orbFloat3 22s infinite;
+      }
+      .mesh-bg .orb-4 {
+        width: 300px;
+        height: 300px;
+        background: var(--accent-emerald);
+        opacity: 0.07;
+        bottom: 30%;
+        left: 5%;
+        animation: orbFloat4 24s infinite;
+      }
+
+      @keyframes orbFloat1 {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        25% {
+          transform: translate(80px, 60px);
+        }
+        50% {
+          transform: translate(20px, 120px);
+        }
+        75% {
+          transform: translate(-40px, 30px);
+        }
+      }
+      @keyframes orbFloat2 {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        25% {
+          transform: translate(-60px, -40px);
+        }
+        50% {
+          transform: translate(-100px, 20px);
+        }
+        75% {
+          transform: translate(30px, -60px);
+        }
+      }
+      @keyframes orbFloat3 {
+        0%,
+        100% {
+          transform: translate(-50%, -50%) scale(1);
+        }
+        33% {
+          transform: translate(-30%, -40%) scale(1.1);
+        }
+        66% {
+          transform: translate(-60%, -55%) scale(0.9);
+        }
+      }
+      @keyframes orbFloat4 {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(70px, -50px);
+        }
+      }
+
+      /* Navbar */
+      .navbar {
+        position: fixed;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 9999;
+        width: calc(100% - 32px);
+        max-width: 1300px;
+        background: rgba(10, 10, 10, 0.7);
+        backdrop-filter: blur(28px);
+        -webkit-backdrop-filter: blur(28px);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-xl);
+        padding: 0 20px;
+        height: var(--navbar-height);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: all var(--transition-smooth);
+      }
+      .navbar.scrolled {
+        background: rgba(8, 8, 8, 0.85);
+        border-color: var(--border-medium);
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+        top: 8px;
+      }
+      .navbar .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-grotesk);
+        font-weight: 700;
+        font-size: clamp(1.2rem, 1.5vw, 1.4rem);
+        letter-spacing: -0.02em;
+        color: var(--accent-white);
+        text-decoration: none;
+        z-index: 10;
+      }
+      .navbar .logo-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: var(--radius-sm);
+        background: linear-gradient(
+          135deg,
+          var(--accent-blue),
+          var(--accent-purple)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        color: #fff;
+        flex-shrink: 0;
+        box-shadow: 0 0 20px var(--glow-blue);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        font-family: var(--font-jakarta);
+        transition: color var(--transition-fast);
+        position: relative;
+        letter-spacing: -0.01em;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--accent-white);
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          var(--accent-blue),
+          var(--accent-cyan)
+        );
+        border-radius: 2px;
+        transition: width var(--transition-smooth);
+      }
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        width: 100%;
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        z-index: 10;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 22px;
+        border-radius: 50px;
+        font-family: var(--font-jakarta);
+        font-weight: 600;
+        font-size: 0.88rem;
+        cursor: pointer;
+        border: none;
+        transition: all var(--transition-smooth);
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        position: relative;
+        overflow: hidden;
+        text-decoration: none;
+        outline-offset: 3px;
+      }
+      .btn:focus-visible {
+        outline: 2px solid var(--accent-blue);
+        outline-offset: 3px;
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--text-primary);
+        border: 1px solid var(--border-medium);
+      }
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: var(--border-glow);
+      }
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--accent-blue),
+          var(--accent-purple)
+        );
+        color: #fff;
+        font-weight: 600;
+        box-shadow: 0 4px 20px var(--glow-blue);
+        border: none;
+      }
+      .btn-primary:hover {
+        box-shadow: 0 8px 35px var(--glow-purple);
+        transform: translateY(-2px);
+      }
+      .btn-primary:active {
+        transform: scale(0.96);
+      }
+      .btn-lg {
+        padding: 14px 30px;
+        font-size: 1rem;
+        border-radius: 60px;
+      }
+      .btn-xl {
+        padding: 16px 36px;
+        font-size: 1.05rem;
+        border-radius: 60px;
+      }
+
+      /* Hamburger */
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        z-index: 100;
+        background: none;
+        border: none;
+        padding: 8px;
+      }
+      .hamburger span {
+        width: 26px;
+        height: 2px;
+        background: var(--accent-white);
+        border-radius: 2px;
+        transition: all var(--transition-smooth);
+        display: block;
+      }
+      .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+      }
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+      }
+
+      /* Mobile Menu */
+      .mobile-menu {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 5, 5, 0.94);
+        backdrop-filter: blur(40px);
+        -webkit-backdrop-filter: blur(40px);
+        z-index: 9998;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--transition-smooth);
+      }
+      .mobile-menu.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .mobile-menu a {
+        color: var(--text-primary);
+        text-decoration: none;
+        font-size: 1.8rem;
+        font-weight: 700;
+        font-family: var(--font-grotesk);
+        letter-spacing: -0.02em;
+        transition: color var(--transition-fast);
+      }
+      .mobile-menu a:hover {
+        color: var(--accent-blue);
+      }
+
+      /* Sections */
+      section {
+        position: relative;
+        z-index: 1;
+        padding: 80px 20px;
+      }
+      @media (min-width: 768px) {
+        section {
+          padding: 100px 40px;
+        }
+      }
+      @media (min-width: 1024px) {
+        section {
+          padding: 130px 60px;
+        }
+      }
+      @media (min-width: 1440px) {
+        section {
+          padding: 160px 80px;
+        }
+      }
+      .container {
+        max-width: 1300px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .container-sm {
+        max-width: 1000px;
+        margin: 0 auto;
+        width: 100%;
+      }
+
+      .section-label {
+        display: inline-block;
+        font-family: var(--font-grotesk);
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent-cyan);
+        background: rgba(6, 182, 212, 0.08);
+        padding: 7px 16px;
+        border-radius: 50px;
+        border: 1px solid rgba(6, 182, 212, 0.2);
+        margin-bottom: 16px;
+      }
+      .section-title {
+        font-family: var(--font-grotesk);
+        font-weight: 700;
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        color: var(--accent-white);
+        margin-bottom: 16px;
+      }
+      .section-subtitle {
+        font-family: var(--font-inter);
+        font-size: clamp(1rem, 1.3vw, 1.2rem);
+        color: var(--text-secondary);
+        max-width: 600px;
+        line-height: 1.5;
+      }
+
+      /* Ecosystem Grid */
+      .ecosystem-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 48px;
+      }
+      @media (min-width: 768px) {
+        .ecosystem-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (min-width: 1024px) {
+        .ecosystem-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      .eco-card {
+        background: var(--bg-glass);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: 30px 24px;
+        position: relative;
+        overflow: hidden;
+        transition: all var(--transition-smooth);
+        cursor: default;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+      .eco-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--accent-blue),
+          var(--accent-purple),
+          transparent
+        );
+        opacity: 0;
+        transition: opacity var(--transition-smooth);
+      }
+      .eco-card:hover::before {
+        opacity: 1;
+      }
+      .eco-card:hover {
+        border-color: var(--border-glow);
+        transform: translateY(-6px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      }
+      .eco-card .eco-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--radius-sm);
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.2),
+          rgba(139, 92, 246, 0.2)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        margin-bottom: 16px;
+      }
+      .eco-card h3 {
+        font-family: var(--font-grotesk);
+        font-weight: 600;
+        font-size: 1.1rem;
+        color: var(--accent-white);
+        margin-bottom: 6px;
+      }
+      .eco-card p {
+        font-size: 0.85rem;
+        color: var(--text-tertiary);
+        line-height: 1.5;
+      }
+
+      /* Why STACKLY Timeline */
+      .timeline {
+        position: relative;
+        margin-top: 50px;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 20px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(
+          180deg,
+          var(--accent-blue),
+          var(--accent-purple),
+          var(--accent-cyan)
+        );
+        border-radius: 2px;
+      }
+      @media (min-width: 768px) {
+        .timeline::before {
+          left: 50%;
+          transform: translateX(-50%);
+        }
+      }
+      .timeline-item {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+        position: relative;
+        padding-left: 50px;
+      }
+      @media (min-width: 768px) {
+        .timeline-item {
+          padding-left: 0;
+          width: 50%;
+        }
+        .timeline-item:nth-child(odd) {
+          align-self: flex-start;
+          text-align: right;
+          flex-direction: row-reverse;
+          padding-right: 50px;
+        }
+        .timeline-item:nth-child(even) {
+          align-self: flex-end;
+          padding-left: 50px;
+        }
+      }
+      .timeline-dot {
+        position: absolute;
+        left: 12px;
+        top: 5px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--accent-blue);
+        box-shadow: 0 0 16px var(--glow-blue);
+        z-index: 2;
+        flex-shrink: 0;
+      }
+      @media (min-width: 768px) {
+        .timeline-dot {
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        .timeline-item:nth-child(odd) .timeline-dot {
+          left: auto;
+          right: -8px;
+          transform: translateX(50%);
+        }
+        .timeline-item:nth-child(even) .timeline-dot {
+          left: -8px;
+          transform: translateX(-50%);
+        }
+      }
+      .timeline-content {
+        background: var(--bg-glass);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: 22px 24px;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        transition: all var(--transition-smooth);
+        flex: 1;
+      }
+      .timeline-content:hover {
+        border-color: var(--border-glow);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+      }
+      .timeline-content h4 {
+        font-family: var(--font-grotesk);
+        font-weight: 600;
+        color: var(--accent-white);
+        margin-bottom: 4px;
+      }
+      .timeline-content p {
+        font-size: 0.85rem;
+        color: var(--text-tertiary);
+      }
+
+      /* Footer */
+      .footer {
+        background: var(--bg-secondary);
+        border-top: 1px solid var(--border-subtle);
+        padding: 60px 20px 30px;
+        position: relative;
+        z-index: 1;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+        max-width: 1300px;
+        margin: 0 auto;
+      }
+      @media (min-width: 768px) {
+        .footer-grid {
+          grid-template-columns: 2fr 1fr 1fr 1fr;
+        }
+      }
+      .footer-brand {
+        font-family: var(--font-grotesk);
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: var(--accent-white);
+      }
+      .footer-links h5 {
+        font-family: var(--font-jakarta);
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 14px;
+        font-size: 0.9rem;
+      }
+      .footer-links ul {
+        list-style: none;
+      }
+      .footer-links li {
+        margin-bottom: 8px;
+      }
+      .footer-links a {
+        color: var(--text-tertiary);
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: color var(--transition-fast);
+      }
+      .footer-links a:hover {
+        color: var(--accent-white);
+      }
+      .footer-bottom {
+        text-align: center;
+        padding-top: 30px;
+        margin-top: 30px;
+        border-top: 1px solid var(--border-subtle);
+        color: var(--text-tertiary);
+        font-size: 0.8rem;
+        max-width: 1300px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      #back-to-top {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        z-index: 9997;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--bg-glass);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--border-subtle);
+        color: var(--accent-white);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: all var(--transition-smooth);
+      }
+      #back-to-top.visible {
+        opacity: 1;
+        pointer-events: all;
+      }
+      #back-to-top:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: var(--border-glow);
+        transform: translateY(-3px);
+      }
+
+      /* First section padding for navbar */
+      #solutions {
+        padding-top: 140px;
+      }
+
+      @media (max-width: 1023px) {
+        .nav-links,
+        .nav-actions .btn:not(.hamburger) {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        #cursor-glow {
+          display: none;
+        }
+        .mesh-bg .orb {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Scroll Progress -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Cursor Glow -->
+    <div id="cursor-glow" aria-hidden="true"></div>
+
+    <!-- Mesh Background -->
+    <div class="mesh-bg" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="orb orb-4"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar" aria-label="Main navigation">
+      <a href="index.html" class="logo" aria-label="STACKLY Home">
+        <div class="logo-icon" aria-hidden="true">⚡</div>
+        STACKLY
+      </a>
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solutions.html" class="active">Solutions</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-primary">Login</a>
+        <button
+          class="hamburger"
+          id="hamburger"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <a href="index.html" style="margin-top: 80px">Home</a>
+      <a href="solutions.html">Solutions</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html" class="btn btn-primary btn-lg">Login</a>
+    </div>
+
+    <main>
+      <!-- Smart Security Ecosystem -->
+      <section id="solutions" aria-labelledby="eco-title">
+        <div class="container">
+          <span class="section-label">Ecosystem</span>
+          <h2 class="section-title" id="eco-title">
+            Smart Security<br />Ecosystem
+          </h2>
+          <p class="section-subtitle">
+            Everything you need, seamlessly integrated. One platform, total
+            protection.
+          </p>
+          <div class="ecosystem-grid">
+            <div class="eco-card">
+              <div class="eco-icon" aria-hidden="true">📹</div>
+              <h3>AI CCTV</h3>
+              <p>Intelligent cameras with real-time object detection.</p>
+            </div>
+            <div class="eco-card">
+              <div class="eco-icon" aria-hidden="true">🔐</div>
+              <h3>Smart Door Lock</h3>
+              <p>Biometric and remote-controlled locks.</p>
+            </div>
+            <div class="eco-card">
+              <div class="eco-icon" aria-hidden="true">👤</div>
+              <h3>Face Recognition</h3>
+              <p>Instant identification with 99.9% accuracy.</p>
+            </div>
+            <div class="eco-card">
+              <div class="eco-icon" aria-hidden="true">☁️</div>
+              <h3>Cloud Monitoring</h3>
+              <p>Secure cloud storage with 24/7 access.</p>
+            </div>
+            <div class="eco-card">
+              <div class="eco-icon" aria-hidden="true">📱</div>
+              <h3>Mobile App</h3>
+              <p>Full control at your fingertips.</p>
+            </div>
+            <div class="eco-card">
+              <div class="eco-icon" aria-hidden="true">🌐</div>
+              <h3>Remote Access</h3>
+              <p>Global access with end-to-end encryption.</p>
+            </div>
+            <div class="eco-card">
+              <div class="eco-icon" aria-hidden="true">🚨</div>
+              <h3>Emergency Alerts</h3>
+              <p>Instant notifications to your phone.</p>
+            </div>
+            <div class="eco-card">
+              <div class="eco-icon" aria-hidden="true">📡</div>
+              <h3>Motion Detection</h3>
+              <p>Advanced sensors distinguish threats.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why STACKLY Timeline -->
+      <section id="why" aria-labelledby="why-title">
+        <div class="container-sm">
+          <span class="section-label">Why STACKLY</span>
+          <h2 class="section-title" id="why-title">
+            Built Different.<br />Engineered Better.
+          </h2>
+          <p class="section-subtitle">
+            Every feature crafted with precision for uncompromising security.
+          </p>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <h4>AI Detection</h4>
+                <p>Deep learning models for unmatched accuracy.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <h4>Real-Time Alerts</h4>
+                <p>Sub-second alert delivery.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <h4>Cloud Recording</h4>
+                <p>Unlimited encrypted cloud storage.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <h4>Military Encryption</h4>
+                <p>AES-256 encryption for your data.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <h4>Easy Installation</h4>
+                <p>DIY setup in minutes.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <h4>Remote Control</h4>
+                <p>Manage from anywhere.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <h4>Energy Efficient</h4>
+                <p>Optimized hardware.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <h4>Professional Support</h4>
+                <p>24/7 expert assistance.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer-grid">
+        <div>
+          <div
+            class="footer-brand"
+            onclick="window.location.href = './index.html'"
+          >
+            ⚡ STACKLY
+          </div>
+          <p
+            style="
+              color: var(--text-tertiary);
+              font-size: 0.85rem;
+              margin-top: 8px;
+            "
+          >
+            AI-Powered Smart Security Solutions.
+          </p>
+          <div
+            style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap"
+          >
+            <span style="color: var(--text-tertiary); font-size: 0.8rem"
+              >📧 hello@stackly.com</span
+            >
+            <span style="color: var(--text-tertiary); font-size: 0.8rem"
+              >📞 +91 1800 123 4567</span
+            >
+          </div>
+        </div>
+        <div class="footer-links">
+          <h5>Solutions</h5>
+          <ul>
+            <li><a href="solutions.html">Home Security</a></li>
+            <li><a href="solutions.html">Office Security</a></li>
+            <li><a href="solutions.html">Apartment Security</a></li>
+            <li><a href="solutions.html">CCTV Installation</a></li>
+            <li><a href="solutions.html">Smart Automation</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Support</h5>
+          <ul>
+            <li><a href="contact.html">Help Center</a></li>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>
+          &copy; 2026 STACKLY Security Solutions. All rights reserved. | Privacy
+          Policy | Terms of Service
+        </p>
+      </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" aria-label="Back to top">↑</button>
+
+    <script>
+      (function () {
+        // Lenis Smooth Scroll
+        const lenis = new Lenis({
+          duration: 1.4,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          smoothWheel: true,
+          lerp: 0.1,
+        });
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+
+        // DOM Elements
+        const navbar = document.getElementById("navbar");
+        const hamburger = document.getElementById("hamburger");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const backToTop = document.getElementById("back-to-top");
+        const scrollProgress = document.getElementById("scroll-progress");
+        const cursorGlow = document.getElementById("cursor-glow");
+
+        // Mobile Menu
+        let menuOpen = false;
+        function openMenu() {
+          menuOpen = true;
+          mobileMenu.classList.add("open");
+          mobileMenu.setAttribute("aria-hidden", "false");
+          hamburger.classList.add("active");
+          hamburger.setAttribute("aria-expanded", "true");
+          document.body.style.overflow = "hidden";
+        }
+        function closeMenu() {
+          menuOpen = false;
+          mobileMenu.classList.remove("open");
+          mobileMenu.setAttribute("aria-hidden", "true");
+          hamburger.classList.remove("active");
+          hamburger.setAttribute("aria-expanded", "false");
+          document.body.style.overflow = "";
+        }
+        hamburger.addEventListener("click", () =>
+          menuOpen ? closeMenu() : openMenu(),
+        );
+        document.querySelectorAll("#mobile-menu a").forEach((link) => {
+          link.addEventListener("click", () => closeMenu());
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && menuOpen) closeMenu();
+        });
+
+        // Scroll updates
+        function updateUI() {
+          const scrollY = window.scrollY || lenis.scroll || 0;
+          if (scrollY > 50) navbar.classList.add("scrolled");
+          else navbar.classList.remove("scrolled");
+          const docH =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const progress = docH > 0 ? Math.min((scrollY / docH) * 100, 100) : 0;
+          scrollProgress.style.width = progress + "%";
+          backToTop.classList.toggle("visible", scrollY > 600);
+        }
+        lenis.on("scroll", updateUI);
+        window.addEventListener("scroll", updateUI, { passive: true });
+
+        backToTop.addEventListener("click", () =>
+          lenis.scrollTo(0, { duration: 1.2 }),
+        );
+
+        // Cursor Glow
+        let mouseX = -500,
+          mouseY = -500,
+          curX = -500,
+          curY = -500;
+        document.addEventListener("mousemove", (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+        });
+        function animateCursor() {
+          curX += (mouseX - curX) * 0.08;
+          curY += (mouseY - curY) * 0.08;
+          if (cursorGlow) {
+            cursorGlow.style.left = curX + "px";
+            cursorGlow.style.top = curY + "px";
+          }
+          requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+        document.addEventListener("mouseleave", () => {
+          if (cursorGlow) cursorGlow.style.opacity = "0";
+        });
+        document.addEventListener("mouseenter", () => {
+          if (cursorGlow && window.innerWidth > 768)
+            cursorGlow.style.opacity = "0.35";
+        });
+
+        // GSAP Section Reveals
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Ecosystem Grid reveal
+        gsap.fromTo(
+          ".ecosystem-grid",
+          { opacity: 0, y: 50 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: "#solutions",
+              start: "top 70%",
+              toggleActions: "play none none reverse",
+            },
+          },
+        );
+        // Eco cards stagger
+        gsap.fromTo(
+          ".eco-card",
+          { opacity: 0, y: 40, scale: 0.95 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.7,
+            stagger: 0.08,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: ".ecosystem-grid",
+              start: "top 85%",
+              toggleActions: "play none none reverse",
+            },
+          },
+        );
+
+        // Timeline reveal
+        gsap.fromTo(
+          ".timeline",
+          { opacity: 0, y: 50 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: "#why",
+              start: "top 75%",
+              toggleActions: "play none none reverse",
+            },
+          },
+        );
+        // Timeline items stagger
+        gsap.fromTo(
+          ".timeline-item",
+          { opacity: 0, x: -40 },
+          {
+            opacity: 1,
+            x: 0,
+            duration: 0.7,
+            stagger: 0.1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: ".timeline",
+              start: "top 80%",
+              toggleActions: "play none none reverse",
+            },
+          },
+        );
+
+        // Magnetic buttons
+        document.querySelectorAll(".btn-primary, .btn-ghost").forEach((btn) => {
+          btn.addEventListener("mousemove", (e) => {
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            gsap.to(btn, {
+              x: x * 0.15,
+              y: y * 0.15,
+              duration: 0.4,
+              ease: "power2.out",
+            });
+          });
+          btn.addEventListener("mouseleave", () =>
+            gsap.to(btn, {
+              x: 0,
+              y: 0,
+              duration: 0.5,
+              ease: "elastic.out(1,0.5)",
+            }),
+          );
+        });
+
+        updateUI();
+        console.log("🛡️ STACKLY Solutions – Ready.");
+      })();
+    </script>
+  </body>
+</html>
